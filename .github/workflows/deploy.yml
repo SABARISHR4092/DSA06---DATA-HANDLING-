@@ -52,13 +52,21 @@ jobs:
         run: |
           docker build -t earthwatch-v3:ci .
           docker run -d --name ew_test -p 8055:8055 -e DEMO_MODE=True earthwatch-v3:ci
-          for i in $(seq 1 20); do
+          READY=0
+          for i in $(seq 1 35); do
             if curl -fsS http://127.0.0.1:8055/api/health; then
               echo "Docker container healthcheck passed!"
+              READY=1
               break
             fi
             sleep 1
           done
+          if [ "$READY" -ne 1 ]; then
+            echo "Container failed healthcheck. Logs:"
+            docker logs ew_test || true
+            docker rm -f ew_test || true
+            exit 1
+          fi
           curl -fsS http://127.0.0.1:8055/ | grep -q "EarthWatch V3"
           docker rm -f ew_test
 
