@@ -48,15 +48,21 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build & Health-Test Docker Container
+      - name: Build Docker Image
+        run: docker build --progress=plain -t earthwatch-v3:ci .
+
+      - name: Health-Test Docker Container
         run: |
-          docker build -t earthwatch-v3:ci .
           docker run -d --name ew_test -p 8055:8055 -e DEMO_MODE=True earthwatch-v3:ci
           READY=0
           for i in $(seq 1 35); do
             if curl -fsS http://127.0.0.1:8055/api/health; then
               echo "Docker container healthcheck passed!"
               READY=1
+              break
+            fi
+            if ! docker ps -q --filter "name=ew_test" | grep -q .; then
+              echo "Container exited early!"
               break
             fi
             sleep 1
