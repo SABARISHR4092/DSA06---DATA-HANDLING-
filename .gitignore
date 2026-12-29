@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Transient caches & SQLite journals (preserve earthwatch.db)
+backend/data/geo_cache/
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Personal / Academic documents
+*.docx
+
+# Logs, Temp & OS/IDE
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

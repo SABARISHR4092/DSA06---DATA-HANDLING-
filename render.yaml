@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: earthwatch-v3
+    env: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_MODE
+        value: "False"
+      - key: DEBUG
+        value: "False"

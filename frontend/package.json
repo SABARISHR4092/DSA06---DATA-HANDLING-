@@ -1,0 +1,38 @@
+{
+  "name": "earthwatch-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@types/topojson-client": "^3.1.5",
+    "echarts": "^5.5.0",
+    "echarts-for-react": "^3.0.2",
+    "globe.gl": "^2.35.2",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.344.0",
+    "maplibre-gl": "^6.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.160.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.7.0",
+    "postcss": "^8.5.33",
+    "puppeteer-core": "^25.18.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.4.2",
+    "vite": "^5.1.6"
+  }
+}
